@@ -32,6 +32,9 @@ These are some issues that have been investigated and have a known solution, but
   * RandomEncounterControll.RollTravelEncounter checks for GlobalMapEncounterChance on all encounters. Can check if blueprintRandomEncounter avoid type is "Disabled" or "AtWill", and ignore GlobalMapEncounterChance if so.
 * Assassin's Guild: Building Blueprint (449a534c27f58ad47b36a32517f99bb5) checks four alignment restrictions
   * Could probably be changed in code to one restriction that checks for `TrueNeutral | NeutralEvil | ChaoticNeutral | ChaoticEvil` as a single flag
+* Raise Dead does not give 2 negative levels
+  * Wrath of the Righteous implements this in the Blueprint (a0fc99f0933d01643b2b8fe570caa4c5), and locks behind "Enemy Stats Adjustment >= Normal". KM has everything to implement this too
+  * Lock this fix behind an opt-out setting
 
 ## Wrath of the Righteous issues
 
