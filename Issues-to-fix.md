@@ -38,4 +38,5 @@ These are some issues that have been investigated and have a known solution, but
 Many issues also exist in Wrath of the Righteous, and have been fixed by mods there. Be sure to check with the author before copying code over
 
 Here are some references:
-Tabletop Tweaks - Base (Vek17 approved porting fixes): https://github.com/Vek17/TabletopTweaks-Base
+
+* Tabletop Tweaks - Base (Vek17 approved porting fixes): https://github.com/Vek17/TabletopTweaks-Base
