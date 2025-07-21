@@ -32,3 +32,10 @@ These are some issues that have been investigated and have a known solution, but
   * RandomEncounterControll.RollTravelEncounter checks for GlobalMapEncounterChance on all encounters. Can check if blueprintRandomEncounter avoid type is "Disabled" or "AtWill", and ignore GlobalMapEncounterChance if so.
 * Assassin's Guild: Building Blueprint (449a534c27f58ad47b36a32517f99bb5) checks four alignment restrictions
   * Could probably be changed in code to one restriction that checks for `TrueNeutral | NeutralEvil | ChaoticNeutral | ChaoticEvil` as a single flag
+
+## Wrath of the Righteous issues
+
+Many issues also exist in Wrath of the Righteous, and have been fixed by mods there. Be sure to check with the author before copying code over
+
+Here are some references:
+Tabletop Tweaks - Base (Vek17 approved porting fixes): https://github.com/Vek17/TabletopTweaks-Base
