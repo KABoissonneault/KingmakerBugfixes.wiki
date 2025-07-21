@@ -4,6 +4,8 @@ This page lists some issues that have been investigated, or at least reported. C
 
 Do not report any issues already listed on the Pathfinder Kingmaker fandom wiki. These are already known and monitored. The list of these issues can be found here: https://pathfinderkingmaker.fandom.com/wiki/Category:Articles_Listing_Bugs_in_Kingmaker
 
+Consider checking Issues with the tag "KM issue": https://github.com/KABoissonneault/KingmakerBugfixes/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22KM%20issue%22
+
 ## Found Issues
 
 * Double weapon second head name: When using a double weapon with a unique name (ex: Datura), the second name will show a generic weapon name in combat logs and overtips
