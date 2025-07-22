@@ -8,12 +8,21 @@ Consider checking Issues with the tag "KM issue": https://github.com/KABoissonne
 
 ## Found Issues
 
+These issues have been observed and are not documented above, but still need investigation.
+
 * Double weapon second head name: When using a double weapon with a unique name (ex: Datura), the second name will show a generic weapon name in combat logs and overtips
 * Weather effects don't apply Perception penalty
 
 ## Investigated Issues
 
 These are some issues that have been investigated and have a known solution, but no efforts have been done to fix or test them yet.
+
+### Core
+
+* Inherent Bonuses don't work (ex: Okbo's "EkunWolfDefensiveFeature")
+  * Wrath of the Righteous count Inherent bonuses as similar to Racial bonuses (ex: Permanent Value, , and apply in all the same places. Kingmaker simply does not consider them at all
+
+### Spells and Buffs
 
 * Web Spell: Spell school should be Conjuration instead of Transmutation
   * Be sure to change Thassilonian mage spell lists
@@ -22,19 +31,44 @@ These are some issues that have been investigated and have a known solution, but
   * Current solution gives Armor Enhancement / Shield Enhancement AC to the character, which erroneously stacks with Mage Armor and Braces of Armor (which give normal Armor AC)
   * Magical Vestment, Armor is supposed to work without armor - it should just give you Armor AC equal to the bonus of the spell. Because of this, we can't just make the spell apply an item enchantment, it needs to work even without an item in the slot
   * An idea would be to check the Armor AC of the body slot, and make Magical Vestment give Armor AC equal to current body slot + spell enhancement. If the body slot changes, remove the buff
-* Feral Mutagen: Loses enchantments when loading save
-  * Feral Mutagen applies claws when the component of the buff is turned on, and removes them when turned off. The claws used by this buff are not saved in the save file, and therefore cannot be restored on save load. Wrath of the Righteous correctly saves these, but it requires a whole new system for having save data in action components, which Kingmaker does not have
-* Inherent Bonuses don't work (ex: Okbo's "EkunWolfDefensiveFeature")
-  * Wrath of the Righteous count Inherent bonuses as similar to Racial bonuses (ex: Permanent Value, , and apply in all the same places. Kingmaker simply does not consider them at all
+* Raise Dead does not give 2 negative levels
+  * Wrath of the Righteous implements this in the Blueprint (a0fc99f0933d01643b2b8fe570caa4c5), and locks behind "Enemy Stats Adjustment >= Normal". KM has everything to implement this too
+  * Lock this fix behind an opt-out setting
+
+### Kingdom and World
+
 * Temple of Abadar: Divine 7 Rank-up event fails when trying to pick this option
   * Seems to be missing from KingdomRoot (cdba36795a8ae944091f4b9f94e6d689)
 * Story Travel Encounters fail on Upgrade Regions: Can miss events (ex: Sharel's Honor and Duty quest) because all the regions are upgraded
   * RandomEncounterControll.RollTravelEncounter checks for GlobalMapEncounterChance on all encounters. Can check if blueprintRandomEncounter avoid type is "Disabled" or "AtWill", and ignore GlobalMapEncounterChance if so.
 * Assassin's Guild: Building Blueprint (449a534c27f58ad47b36a32517f99bb5) checks four alignment restrictions
   * Could probably be changed in code to one restriction that checks for `TrueNeutral | NeutralEvil | ChaoticNeutral | ChaoticEvil` as a single flag
-* Raise Dead does not give 2 negative levels
-  * Wrath of the Righteous implements this in the Blueprint (a0fc99f0933d01643b2b8fe570caa4c5), and locks behind "Enemy Stats Adjustment >= Normal". KM has everything to implement this too
-  * Lock this fix behind an opt-out setting
+* Thieves Guild: same alignment restrictions problem as Assassins Guild
+* Black Market: can be built without a Thieves Guild, on any alignment
+  * Needs the same alignment restriction fix as above
+  * Needs `OtherBuildingRestriction` for Thieves Guild
+* ShrikeHills_Upgrade_ItsaMagicalPlace (f9e28dd6f77a0b5468b2325b91c4195c) does not grant ItsaMagicalPlaceKingdomBuff
+  * See ShrikeHills_Upgrade_Fortress for reference where to put it (in the EventFinalResults component's first EventResult's actions).
+* SouthNarlmarches_Upgrade_ResearchofTheCandlemere: Buff gives +18 globally instead of +3 in adjacent regions
+  * In components for buff application, CopyToAdjacentRegions should be false false
+  * In CandlemereTowerResearchKingdomBuff, OnlyInRegion should be true, and IncludeAdjacent should be true
+* ErastilHolyPlaceKingdomBuff: +5 sacred Lore (Nature) bonus does not work
+  * Should be Kingmaker.Designers.Mechanics.Buffs.BuffSkillBonus (?)
+* Embassy Row provides +3 to Grand Diplomat rolls across the whole barony/kingdom, not just local region. And only to Problems.
+  * OnlyInRegion:true, ApplyToOpportunities:true (uses "situations" in description)
+* StaRank10-WigmoldSystem: ApplyToOpportunities:true (uses "situations" in description)
+* RankUp_Population_3 — could use an icon, name and description.
+
+### Dialogue and Script
+
+* Candlemere Tower: "Delaying the fight with Duke Dazzleflare prevents you from getting "The Magic of Candlemere Tower" region upgrade"
+  * Cue f099ec070656d0f45981e29aeac9d190 (start fight cue) needs the same unlock flag component from Cue 6cb8e41da2008be4d999124fb86a8270 (Cue_CNDLMR_BossOk)
+  * Putting it in Cue bb7604aa9e074ec40974a5ae9973e5fd "Cue_CNDLMR_BossWait" would probably make it too exploitable
+
+### Won't Fix (Probably)
+
+* Feral Mutagen: Loses enchantments when loading save
+  * Feral Mutagen applies claws when the component of the buff is turned on, and removes them when turned off. The claws used by this buff are not saved in the save file, and therefore cannot be restored on save load. Wrath of the Righteous correctly saves these, but it requires a whole new system for having save data in action components, which Kingmaker does not have
 
 ## Wrath of the Righteous issues
 
