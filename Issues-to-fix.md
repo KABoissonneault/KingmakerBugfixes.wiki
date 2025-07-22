@@ -34,6 +34,9 @@ These are some issues that have been investigated and have a known solution, but
 * Raise Dead does not give 2 negative levels
   * Wrath of the Righteous implements this in the Blueprint (a0fc99f0933d01643b2b8fe570caa4c5), and locks behind "Enemy Stats Adjustment >= Normal". KM has everything to implement this too
   * Lock this fix behind an opt-out setting
+* Explosion Ring: does not give +12 damage bonus to Bombs
+  * RingofBigBoomFeature (9583bd98ef0b65a448ac79c5ec273db8) uses a `AddInitiatorAttackWithWeaponTrigger` component, which triggers on weapon attacks, but most bombs are abilities
+  * There are no known buffs that add damage bonus directly, but the Acerbic Ring adds Alchemist Bomb ranks and caster levels for an extra 1d6
 
 ### Kingdom and World
 
@@ -53,7 +56,7 @@ These are some issues that have been investigated and have a known solution, but
   * In components for buff application, CopyToAdjacentRegions should be false false
   * In CandlemereTowerResearchKingdomBuff, OnlyInRegion should be true, and IncludeAdjacent should be true
 * ErastilHolyPlaceKingdomBuff: +5 sacred Lore (Nature) bonus does not work
-  * Should be Kingmaker.Designers.Mechanics.Buffs.BuffSkillBonus (?)
+  * Should be using `BuffSkillBonus`, like PathfinderLodgeBuff (b6c1e88b214a3e7439d3df6f1e35465c)
 * Embassy Row provides +3 to Grand Diplomat rolls across the whole barony/kingdom, not just local region. And only to Problems.
   * OnlyInRegion:true, ApplyToOpportunities:true (uses "situations" in description)
 * StaRank10-WigmoldSystem: ApplyToOpportunities:true (uses "situations" in description)
