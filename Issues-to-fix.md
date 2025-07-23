@@ -17,11 +17,6 @@ These issues have been observed and are not documented above, but still need inv
 
 These are some issues that have been investigated and have a known solution, but no efforts have been done to fix or test them yet.
 
-### Core
-
-* Inherent Bonuses don't work (ex: Okbo's "EkunWolfDefensiveFeature")
-  * Wrath of the Righteous count Inherent bonuses as similar to Racial bonuses (ex: Permanent Value, , and apply in all the same places. Kingmaker simply does not consider them at all
-
 ### Spells and Buffs
 
 * Web Spell: Spell school should be Conjuration instead of Transmutation
@@ -37,6 +32,10 @@ These are some issues that have been investigated and have a known solution, but
 * Explosion Ring: does not give +12 damage bonus to Bombs
   * RingofBigBoomFeature (9583bd98ef0b65a448ac79c5ec273db8) uses a `AddInitiatorAttackWithWeaponTrigger` component, which triggers on weapon attacks, but most bombs are abilities
   * There are no known buffs that add damage bonus directly, but the Acerbic Ring adds Alchemist Bomb ranks and caster levels for an extra 1d6
+* Okbo's "EkunWolfDefensiveFeature" (and offensive variant) don't work
+  * EkunWolfOffensiveMaster gives EkunWolfDefensiveFeature, when it should give EkunWolfOffensiveFeature
+  * Both EkunWolfOffensiveMaster and EkunWolfDefensiveMaster use AddFeatureToCompanion - is the "Master" feature truly on Ekundayo?
+  * Inherent stat bonus from TomeOfLeadershipAndInfluencePlus2_Feature (f023fccad25d679498418c3f96ac93b1) works, so it should be good otherwise
 
 ### Kingdom and World
 
