@@ -41,7 +41,7 @@ These are some issues that have been investigated and have a known solution, but
 
 * Temple of Abadar: Divine 7 Rank-up event fails when trying to pick this option
   * Seems to be missing from KingdomRoot (cdba36795a8ae944091f4b9f94e6d689)
-* Story Travel Encounters fail on Upgrade Regions: Can miss events (ex: Sharel's Honor and Duty quest) because all the regions are upgraded
+* Story Travel Encounters fail on Upgrade Regions: Can miss events (ex: Sharel's "A Bloody Craft" or "Honor and Duty" quest) because all the regions are upgraded
   * RandomEncounterControll.RollTravelEncounter checks for GlobalMapEncounterChance on all encounters. Can check if blueprintRandomEncounter avoid type is "Disabled" or "AtWill", and ignore GlobalMapEncounterChance if so.
 * Assassin's Guild: Building Blueprint (449a534c27f58ad47b36a32517f99bb5) checks four alignment restrictions
   * Could probably be changed in code to one restriction that checks for `TrueNeutral | NeutralEvil | ChaoticNeutral | ChaoticEvil` as a single flag
