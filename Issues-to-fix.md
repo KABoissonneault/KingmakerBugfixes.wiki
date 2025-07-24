@@ -90,3 +90,4 @@ There are some Kingmaker mods that have fixed issues before, but are no longer m
 Many issues also exist in Wrath of the Righteous, and have been fixed by mods there. Be sure to check with the author before copying code over.
 
 * Tabletop Tweaks - Base (Vek17 approved porting fixes): https://github.com/Vek17/TabletopTweaks-Base
+* Wrath Patches : https://github.com/microsoftenator2022/WrathPatches
