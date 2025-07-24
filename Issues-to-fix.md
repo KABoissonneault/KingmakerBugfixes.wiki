@@ -69,13 +69,28 @@ These are some issues that have been investigated and have a known solution, but
 
 ### Won't Fix (Probably)
 
-* Feral Mutagen: Loses enchantments when loading save
-  * Feral Mutagen applies claws when the component of the buff is turned on, and removes them when turned off. The claws used by this buff are not saved in the save file, and therefore cannot be restored on save load. Wrath of the Righteous correctly saves these, but it requires a whole new system for having save data in action components, which Kingmaker does not have
+Issues that are held back by Kingmaker architecture limitations, and not simple mistakes. No sense requesting those, they require too much work, and the final result would be a big mod compatibility issue. Programmers are free to investigate alternative solutions if they can find one.
 
-## Wrath of the Righteous issues
+#### Rulebook Events don't track stat descriptors
 
-Many issues also exist in Wrath of the Righteous, and have been fixed by mods there. Be sure to check with the author before copying code over
+This category of issue is related to the fact that for "conditional" modifiers, like Bracers of Archery adding damage if the user is attacking with a bow, the bonuses are evaluated at the time of the ruling being invoked. The whole `RulebookEvent` system only uses simple integers, not a `ModifiableValue` like in Wrath of the Righteous. This means that descriptors like "Competence" or "Morale" are entirely lost from the process, and we don't have the information required whether the current attack bonus has any existing "Competence" bonus.
 
-Here are some references:
+* Bracers of Archery: bonus is untyped, not Competence
+
+#### Fact Components have no data serialization
+
+When a buff is added to a unit, the actual effects are determined by components. These components modify the unit's statistics and other attributes when turned on, and remove them when turned off. When you save the game, everything is turned off and back on again, but no data is lost, so it's easy to restore the buff to what it was before saving. But when loading a save, the data is entirely wiped and recreated from the contents of the save file. This means that everything that is not on the save file is lost.
+
+Wrath of the Righteous has proper support for this, but not Kingmaker
+
+* Feral Mutagen: Uses `EmptyHandWeaponOverride` fact component to apply claws, claws are recreated from scratch on reload, all buffs are lost
+
+## References
+
+There are some Kingmaker mods that have fixed issues before, but are no longer maintained, and aren't necessarily used by all users for many reasons.
+
+* Call of the Wild: https://github.com/Holic75/KingmakerRebalance
+
+Many issues also exist in Wrath of the Righteous, and have been fixed by mods there. Be sure to check with the author before copying code over.
 
 * Tabletop Tweaks - Base (Vek17 approved porting fixes): https://github.com/Vek17/TabletopTweaks-Base
