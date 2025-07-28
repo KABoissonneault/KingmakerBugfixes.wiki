@@ -26,9 +26,6 @@ These are some issues that have been investigated and have a known solution, but
   * Current solution gives Armor Enhancement / Shield Enhancement AC to the character, which erroneously stacks with Mage Armor and Braces of Armor (which give normal Armor AC)
   * Magical Vestment, Armor is supposed to work without armor - it should just give you Armor AC equal to the bonus of the spell. Because of this, we can't just make the spell apply an item enchantment, it needs to work even without an item in the slot
   * An idea would be to check the Armor AC of the body slot, and make Magical Vestment give Armor AC equal to current body slot + spell enhancement. If the body slot changes, remove the buff
-* Raise Dead does not give 2 negative levels
-  * Wrath of the Righteous implements this in the Blueprint (a0fc99f0933d01643b2b8fe570caa4c5), and locks behind "Enemy Stats Adjustment >= Normal". KM has everything to implement this too
-  * Lock this fix behind an opt-out setting
 * Explosion Ring: does not give +12 damage bonus to Bombs
   * RingofBigBoomFeature (9583bd98ef0b65a448ac79c5ec273db8) uses a `AddInitiatorAttackWithWeaponTrigger` component, which triggers on weapon attacks, but most bombs are abilities
   * There are no known buffs that add damage bonus directly, but the Acerbic Ring adds Alchemist Bomb ranks and caster levels for an extra 1d6
@@ -80,6 +77,16 @@ When a buff is added to a unit, the actual effects are determined by components.
 Wrath of the Righteous has proper support for this, but not Kingmaker
 
 * Feral Mutagen: Uses `EmptyHandWeaponOverride` fact component to apply claws, claws are recreated from scratch on reload, all buffs are lost
+
+#### Buffs that have an effect on expiration also trigger on zone transitions
+
+Some buffs use an `AddFactContextActions` component to trigger actions when activated or deactivated. The issue is the deactivation occurs on zone transitions, save, and load. The system has no way to distinguish between losing a buff because it's expired, or losing a buff because something wants to recalculate.
+
+WotR fixes this by having a new Dispose event, which triggers actions when the buff truly expires. But this relies on a special component runtime system that Kingmaker does not have.
+
+* Cognatogen damage triggers on every zone transition while in the Capital
+  * This issue used to persist to WotR before they moved ot the Dispose event
+  * Other zone transitions don't seem to be an issue. Maybe units are untargetable in non-capital transitions?
 
 ## References
 
