@@ -56,7 +56,7 @@ These are some issues that have been investigated and have a known solution, but
   * Cue f099ec070656d0f45981e29aeac9d190 (start fight cue) needs the same unlock flag component from Cue 6cb8e41da2008be4d999124fb86a8270 (Cue_CNDLMR_BossOk)
   * Putting it in Cue `bb7604aa9e074ec40974a5ae9973e5fd` "Cue_CNDLMR_BossWait" would probably make it too exploitable
 * Unrest in the Streets: First citizen check has bad DCs for -2, -3, and -4
-  * In Cue `f0a74d43a46cff44e9cefa07710bb1e6` "Check_0039", the DCModifiers have 6 modifiers goin from "angry mob" score of 3 and down. But after -1, you have no modifiers (hence why -2 and -3 are harder than -1), and -4 has three modifiers for a total of -45
+  * In Cue `f0a74d43a46cff44e9cefa07710bb1e6` "Check_0039" (Diplomacy) and `46b410623d176764fbd57bdc0e5b921d` "Check_0100" (Intimidate), the DCModifiers have 6 modifiers goin from "angry mob" score of 3 and down. But after -1, you have no modifiers (hence why -2 and -3 are harder than -1), and -4 has three modifiers for a total of -45
 
 ## Won't Fix (Probably)
 
