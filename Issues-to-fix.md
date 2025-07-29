@@ -1,19 +1,17 @@
 This page lists some issues that have been investigated, or at least reported. Contributors are free to grab any of these and submit a pull request.
 
-# Issues
-
 Do not report any issues already listed on the Pathfinder Kingmaker fandom wiki. These are already known and monitored. The list of these issues can be found here: https://pathfinderkingmaker.fandom.com/wiki/Category:Articles_Listing_Bugs_in_Kingmaker
 
 Consider checking Issues with the tag "KM issue": https://github.com/KABoissonneault/KingmakerBugfixes/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22KM%20issue%22
 
-## Found Issues
+# Found Issues
 
 These issues have been observed and are not documented above, but still need investigation.
 
 * Double weapon second head name: When using a double weapon with a unique name (ex: Datura), the second name will show a generic weapon name in combat logs and overtips
 * Weather effects don't apply Perception penalty
 
-## Investigated Issues
+# Investigated Issues
 
 These are some issues that have been investigated and have a known solution, but no efforts have been done to fix or test them yet.
 
@@ -30,7 +28,7 @@ These are some issues that have been investigated and have a known solution, but
   * RingofBigBoomFeature (9583bd98ef0b65a448ac79c5ec273db8) uses a `AddInitiatorAttackWithWeaponTrigger` component, which triggers on weapon attacks, but most bombs are abilities
   * There are no known buffs that add damage bonus directly, but the Acerbic Ring adds Alchemist Bomb ranks and caster levels for an extra 1d6
 
-### Kingdom and World
+## Kingdom and World
 
 * Story Travel Encounters fail on Upgrade Regions: Can miss events (ex: Sharel's "A Bloody Craft" or "Honor and Duty" quest) because all the regions are upgraded
   * RandomEncounterControll.RollTravelEncounter checks for GlobalMapEncounterChance on all encounters. Can check if blueprintRandomEncounter avoid type is "Disabled" or "AtWill", and ignore GlobalMapEncounterChance if so.
@@ -52,7 +50,7 @@ These are some issues that have been investigated and have a known solution, but
 * StaRank10-WigmoldSystem: ApplyToOpportunities:true (uses "situations" in description)
 * RankUp_Population_3 — could use an icon, name and description.
 
-### Dialogue and Script
+## Dialogue and Script
 
 * Candlemere Tower: "Delaying the fight with Duke Dazzleflare prevents you from getting "The Magic of Candlemere Tower" region upgrade"
   * Cue f099ec070656d0f45981e29aeac9d190 (start fight cue) needs the same unlock flag component from Cue 6cb8e41da2008be4d999124fb86a8270 (Cue_CNDLMR_BossOk)
@@ -60,17 +58,17 @@ These are some issues that have been investigated and have a known solution, but
 * Unrest in the Streets: First citizen check has bad DCs for -2, -3, and -4
   * In Cue `f0a74d43a46cff44e9cefa07710bb1e6` "Check_0039", the DCModifiers have 6 modifiers goin from "angry mob" score of 3 and down. But after -1, you have no modifiers (hence why -2 and -3 are harder than -1), and -4 has three modifiers for a total of -45
 
-### Won't Fix (Probably)
+## Won't Fix (Probably)
 
 Issues that are held back by Kingmaker architecture limitations, and not simple mistakes. No sense requesting those, they require too much work, and the final result would be a big mod compatibility issue. Programmers are free to investigate alternative solutions if they can find one.
 
-#### Rulebook Events don't track stat descriptors
+### Rulebook Events don't track stat descriptors
 
 This category of issue is related to the fact that for "conditional" modifiers, like Bracers of Archery adding damage if the user is attacking with a bow, the bonuses are evaluated at the time of the ruling being invoked. The whole `RulebookEvent` system only uses simple integers, not a `ModifiableValue` like in Wrath of the Righteous. This means that descriptors like "Competence" or "Morale" are entirely lost from the process, and we don't have the information required whether the current attack bonus has any existing "Competence" bonus.
 
 * Bracers of Archery: bonus is untyped, not Competence
 
-#### Fact Components have no data serialization
+### Fact Components have no data serialization
 
 When a buff is added to a unit, the actual effects are determined by components. These components modify the unit's statistics and other attributes when turned on, and remove them when turned off. When you save the game, everything is turned off and back on again, but no data is lost, so it's easy to restore the buff to what it was before saving. But when loading a save, the data is entirely wiped and recreated from the contents of the save file. This means that everything that is not on the save file is lost.
 
@@ -78,7 +76,7 @@ Wrath of the Righteous has proper support for this, but not Kingmaker
 
 * Feral Mutagen: Uses `EmptyHandWeaponOverride` fact component to apply claws, claws are recreated from scratch on reload, all buffs are lost
 
-#### Buffs that have an effect on expiration also trigger on zone transitions
+### Buffs that have an effect on expiration also trigger on zone transitions
 
 Some buffs use an `AddFactContextActions` component to trigger actions when activated or deactivated. The issue is the deactivation occurs on zone transitions, save, and load. The system has no way to distinguish between losing a buff because it's expired, or losing a buff because something wants to recalculate.
 
@@ -88,7 +86,7 @@ WotR fixes this by having a new Dispose event, which triggers actions when the b
   * This issue used to persist to WotR before they moved to the Dispose event
   * Other zone transitions don't seem to be an issue. Maybe units are untargetable in non-capital transitions?
 
-## References
+# References
 
 There are some Kingmaker mods that have fixed issues before, but are no longer maintained, and aren't necessarily used by all users for many reasons.
 
