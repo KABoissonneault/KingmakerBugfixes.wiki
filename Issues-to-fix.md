@@ -32,8 +32,6 @@ These are some issues that have been investigated and have a known solution, but
 
 ### Kingdom and World
 
-* Temple of Abadar: Divine 7 Rank-up event fails when trying to pick this option
-  * Seems to be missing from KingdomRoot (cdba36795a8ae944091f4b9f94e6d689)
 * Story Travel Encounters fail on Upgrade Regions: Can miss events (ex: Sharel's "A Bloody Craft" or "Honor and Duty" quest) because all the regions are upgraded
   * RandomEncounterControll.RollTravelEncounter checks for GlobalMapEncounterChance on all encounters. Can check if blueprintRandomEncounter avoid type is "Disabled" or "AtWill", and ignore GlobalMapEncounterChance if so.
 * Assassin's Guild: Building Blueprint (449a534c27f58ad47b36a32517f99bb5) checks four alignment restrictions
@@ -58,7 +56,9 @@ These are some issues that have been investigated and have a known solution, but
 
 * Candlemere Tower: "Delaying the fight with Duke Dazzleflare prevents you from getting "The Magic of Candlemere Tower" region upgrade"
   * Cue f099ec070656d0f45981e29aeac9d190 (start fight cue) needs the same unlock flag component from Cue 6cb8e41da2008be4d999124fb86a8270 (Cue_CNDLMR_BossOk)
-  * Putting it in Cue bb7604aa9e074ec40974a5ae9973e5fd "Cue_CNDLMR_BossWait" would probably make it too exploitable
+  * Putting it in Cue `bb7604aa9e074ec40974a5ae9973e5fd` "Cue_CNDLMR_BossWait" would probably make it too exploitable
+* Unrest in the Streets: First citizen check has bad DCs for -2, -3, and -4
+  * In Cue `f0a74d43a46cff44e9cefa07710bb1e6` "Check_0039", the DCModifiers have 6 modifiers goin from "angry mob" score of 3 and down. But after -1, you have no modifiers (hence why -2 and -3 are harder than -1), and -4 has three modifiers for a total of -45
 
 ### Won't Fix (Probably)
 
