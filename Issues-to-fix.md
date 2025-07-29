@@ -85,7 +85,7 @@ Some buffs use an `AddFactContextActions` component to trigger actions when acti
 WotR fixes this by having a new Dispose event, which triggers actions when the buff truly expires. But this relies on a special component runtime system that Kingmaker does not have.
 
 * Cognatogen damage triggers on every zone transition while in the Capital
-  * This issue used to persist to WotR before they moved ot the Dispose event
+  * This issue used to persist to WotR before they moved to the Dispose event
   * Other zone transitions don't seem to be an issue. Maybe units are untargetable in non-capital transitions?
 
 ## References
