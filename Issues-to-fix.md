@@ -27,6 +27,9 @@ These are some issues that have been investigated and have a known solution, but
 * Explosion Ring: does not give +12 damage bonus to Bombs
   * RingofBigBoomFeature (9583bd98ef0b65a448ac79c5ec273db8) uses a `AddInitiatorAttackWithWeaponTrigger` component, which triggers on weapon attacks, but most bombs are abilities
   * There are no known buffs that add damage bonus directly, but the Acerbic Ring adds Alchemist Bomb ranks and caster levels for an extra 1d6
+* Swarms: "Distraction" nausea does not have a Nauseated descriptor, and does not apply save bonuses from Remove Sickness
+  * The distraction is done as a simple context-free saving throw
+  * WotR redid swarm mechanics entirely. Could be ported to KM maybe
 
 ## Kingdom and World
 
