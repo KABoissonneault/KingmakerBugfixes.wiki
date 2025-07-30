@@ -30,6 +30,9 @@ These are some issues that have been investigated and have a known solution, but
 * Swarms: "Distraction" nausea does not have a Nauseated descriptor, and does not apply save bonuses from Remove Sickness
   * The distraction is done as a simple context-free saving throw
   * WotR redid swarm mechanics entirely. Could be ported to KM maybe
+* Flying: missing on some spells, does not protect against damage (Deadly Earth, Obsidian Flow), does not make immune to trip
+  * CotW fixes most of this: https://github.com/Holic75/KingmakerRebalance/blob/87b4ca0d486b58b7b4b30d2f7704fbe59fec5565/CallOfTheWild/MechanicsFixes/FixFlying.cs
+  * Still missing Deadly Earth handling. Also, Deadly Earth needs Ground descriptor
 
 ## Kingdom and World
 
