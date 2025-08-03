@@ -41,7 +41,9 @@ These are some issues that have been investigated and have a known solution, but
   * RankUp_Espionage_3: gives +1 Espionage on Fail (not disaster), like EspRank3-GrowthonFailures (Loyal Spies), but this one is invisible 
   * It's like for these few, they move the buff to a project, then forgot to remove it here
   * We could either make rankup bonuses visible, or remove them (and potentially compensate by buffing the project version)
-  
+* Building upgrades don't check building requirements other than city size
+  * Dwarven Bastion should require researching either Restoration of Bronzeshield Fortress or Silvershield Fortress, but can instead be upgraded from Reinforced Walls immediately upon having a City
+  * Probably should call `building.CheckRestrictions(this)` in `SettlementState.CanBuildUprgade`
 
 ## Dialogue and Script
 
