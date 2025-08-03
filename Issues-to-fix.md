@@ -36,33 +36,14 @@ These are some issues that have been investigated and have a known solution, but
 
 ## Kingdom and World
 
-* Story Travel Encounters fail on Upgrade Regions: Can miss events (ex: Sharel's "A Bloody Craft" or "Honor and Duty" quest) because all the regions are upgraded
-  * RandomEncounterControll.RollTravelEncounter checks for GlobalMapEncounterChance on all encounters. Can check if blueprintRandomEncounter avoid type is "Disabled" or "AtWill", and ignore GlobalMapEncounterChance if so.
-* Assassin's Guild: Building Blueprint (449a534c27f58ad47b36a32517f99bb5) checks four alignment restrictions
-  * Could probably be changed in code to one restriction that checks for `TrueNeutral | NeutralEvil | ChaoticNeutral | ChaoticEvil` as a single flag
-* Thieves Guild: same alignment restrictions problem as Assassins Guild
-* Black Market: can be built without a Thieves Guild, on any alignment
-  * Needs the same alignment restriction fix as above
-  * Needs `OtherBuildingRestriction` for Thieves Guild
-* ShrikeHills_Upgrade_ItsaMagicalPlace (f9e28dd6f77a0b5468b2325b91c4195c) does not grant ItsaMagicalPlaceKingdomBuff
-  * See ShrikeHills_Upgrade_Fortress for reference where to put it (in the EventFinalResults component's first EventResult's actions).
-* SouthNarlmarches_Upgrade_ResearchofTheCandlemere: Buff gives +18 globally instead of +3 in adjacent regions
-  * In components for buff application, CopyToAdjacentRegions should be false false
-  * In CandlemereTowerResearchKingdomBuff, OnlyInRegion should be true, and IncludeAdjacent should be true
-* ErastilHolyPlaceKingdomBuff: +5 sacred Lore (Nature) bonus does not work
-  * Should be using `BuffSkillBonus`, like PathfinderLodgeBuff (b6c1e88b214a3e7439d3df6f1e35465c)
-* Embassy Row provides +3 to Grand Diplomat rolls across the whole barony/kingdom, not just local region. And only to Problems.
-  * OnlyInRegion:true, ApplyToOpportunities:true (uses "situations" in description)
-* StaRank10-WigmoldSystem: ApplyToOpportunities:true (uses "situations" in description)
-* RankUp_Population_3 — could use an icon, name and description.
+* Advisor rank up throne room events all give a hidden `RankUp_` Kingdom Buff, where some of them are used only to querry in other places, but some of them give invisible bonuses
+  * RankUp_Population_3: gives +1 to resolving problems, like ComRank3-EasierProblems (Heeding the Poor and Weak), but this one is invisible
+  * RankUp_Espionage_3: gives +1 Espionage on Fail (not disaster), like EspRank3-GrowthonFailures (Loyal Spies), but this one is invisible 
+  * It's like for these few, they move the buff to a project, then forgot to remove it here
+  * We could either make rankup bonuses visible, or remove them (and potentially compensate by buffing the project version)
+  
 
 ## Dialogue and Script
-
-* Candlemere Tower: "Delaying the fight with Duke Dazzleflare prevents you from getting "The Magic of Candlemere Tower" region upgrade"
-  * Cue f099ec070656d0f45981e29aeac9d190 (start fight cue) needs the same unlock flag component from Cue 6cb8e41da2008be4d999124fb86a8270 (Cue_CNDLMR_BossOk)
-  * Putting it in Cue `bb7604aa9e074ec40974a5ae9973e5fd` "Cue_CNDLMR_BossWait" would probably make it too exploitable
-* Unrest in the Streets: First citizen check has bad DCs for -2, -3, and -4
-  * In Cue `f0a74d43a46cff44e9cefa07710bb1e6` "Check_0039" (Diplomacy) and `46b410623d176764fbd57bdc0e5b921d` "Check_0100" (Intimidate), the DCModifiers have 6 modifiers goin from "angry mob" score of 3 and down. But after -1, you have no modifiers (hence why -2 and -3 are harder than -1), and -4 has three modifiers for a total of -45
 
 ## Won't Fix (Probably)
 
