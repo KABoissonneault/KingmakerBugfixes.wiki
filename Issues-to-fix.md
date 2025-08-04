@@ -45,6 +45,10 @@ These are some issues that have been investigated and have a known solution, but
   * Dwarven Bastion should require researching either Restoration of Bronzeshield Fortress or Silvershield Fortress, but can instead be upgraded from Reinforced Walls immediately upon having a City
   * Probably should call `building.CheckRestrictions(this)` in `SettlementState.CanBuildUprgade`
 
+## Stability and Visuals
+
+* Dynamic World Map Markers (ex: settlements, little flag on claimed resources) don't get cleared when you load to another save. They will disappear when you reboot the game
+
 ## Dialogue and Script
 
 ## Won't Fix (Probably)
