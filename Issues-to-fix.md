@@ -8,6 +8,13 @@ Consider checking Issues with the tag "KM issue": https://github.com/KABoissonne
 
 Excludes issues that are fixed or in the section below
 
+## Abilities & Items
+* https://pathfinderkingmaker.fandom.com/wiki/Artifice_Domain
+* https://pathfinderkingmaker.fandom.com/wiki/Bashing_Shield/Shield_Bash
+* https://pathfinderkingmaker.fandom.com/wiki/Black_Salt
+* https://pathfinderkingmaker.fandom.com/wiki/Bloodthirst
+* https://pathfinderkingmaker.fandom.com/wiki/Breath_of_Life (RestoreHealth descriptor)
+
 ## Quest
 * https://pathfinderkingmaker.fandom.com/wiki/A_Broadsheet_from_New_Stetven
 * https://pathfinderkingmaker.fandom.com/wiki/A_Letter_from_Lander_Lebeda 
