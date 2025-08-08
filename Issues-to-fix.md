@@ -4,6 +4,20 @@ Do not report any issues already listed on the Pathfinder Kingmaker fandom wiki.
 
 Consider checking Issues with the tag "KM issue": https://github.com/KABoissonneault/KingmakerBugfixes/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22KM%20issue%22
 
+# Known wiki issues
+
+Excludes issues that are fixed or in the section below
+
+## Quest
+* https://pathfinderkingmaker.fandom.com/wiki/A_Broadsheet_from_New_Stetven
+* https://pathfinderkingmaker.fandom.com/wiki/A_Letter_from_Lander_Lebeda 
+* https://pathfinderkingmaker.fandom.com/wiki/A_Letter_from_Sarrona_Lebeda
+
+## Simple text
+
+* https://pathfinderkingmaker.fandom.com/wiki/Garnet_Ring
+* https://pathfinderkingmaker.fandom.com/wiki/Amethyst_Ring
+
 # Found Issues
 
 These issues have been observed and are not documented above, but still need investigation.
@@ -38,6 +52,13 @@ These are some issues that have been investigated and have a known solution, but
 * Flying: missing on some spells, does not protect against damage (Deadly Earth, Obsidian Flow), does not make immune to trip
   * CotW fixes most of this: https://github.com/Holic75/KingmakerRebalance/blob/87b4ca0d486b58b7b4b30d2f7704fbe59fec5565/CallOfTheWild/MechanicsFixes/FixFlying.cs
   * Still missing Deadly Earth handling. Also, Deadly Earth needs Ground descriptor
+
+## Items
+
+* https://pathfinderkingmaker.fandom.com/wiki/Alkali_Gloves
+  * The `AdditionalDamageOnHit` component used by the gloves is calculated as part of `RuleCalculateDamage` in KM, while it's `RulePrepareDamage` in WotR (earlier)
+  * The `AddEnergyImmunity` component used by units like Illthuliak is also part of `RuleCalculateDamage`, which only accounts for the current damage bundles
+  * So the damage probably comes too late to be made immunized. Probably needs to be replaced by a new component
 
 ## Kingdom and World
 
