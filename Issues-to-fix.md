@@ -6,7 +6,7 @@ Consider checking Issues with the tag "KM issue": https://github.com/KABoissonne
 
 # Known wiki issues
 
-Excludes issues that are fixed or in the section below
+Excludes issues that are fixed or described in the sections below
 
 ## Abilities & Items
 * https://pathfinderkingmaker.fandom.com/wiki/Artifice_Domain
@@ -14,16 +14,13 @@ Excludes issues that are fixed or in the section below
 * https://pathfinderkingmaker.fandom.com/wiki/Black_Salt
 * https://pathfinderkingmaker.fandom.com/wiki/Bloodthirst
 * https://pathfinderkingmaker.fandom.com/wiki/Breath_of_Life (RestoreHealth descriptor)
+* https://pathfinderkingmaker.fandom.com/wiki/Colossal_Shade
+* https://pathfinderkingmaker.fandom.com/wiki/Controlled_Fireball
 
 ## Quest
 * https://pathfinderkingmaker.fandom.com/wiki/A_Broadsheet_from_New_Stetven
 * https://pathfinderkingmaker.fandom.com/wiki/A_Letter_from_Lander_Lebeda 
 * https://pathfinderkingmaker.fandom.com/wiki/A_Letter_from_Sarrona_Lebeda
-
-## Simple text
-
-* https://pathfinderkingmaker.fandom.com/wiki/Garnet_Ring
-* https://pathfinderkingmaker.fandom.com/wiki/Amethyst_Ring
 
 # Found Issues
 
@@ -31,6 +28,10 @@ These issues have been observed and are not documented above, but still need inv
 
 * Double weapon second head name: When using a double weapon with a unique name (ex: Datura), the second name will show a generic weapon name in combat logs and overtips
 * Weather effects don't apply Perception penalty
+* Toggle Abilities are annoying
+  * Cannot be turned off when ran out of resources, meaning your next rest will probably start wasting Invisible Thief immediately, leaving you at 0 each time you need it
+  * Many turn themselves on by default (ex: Combat Expertise), which gets reapplied on every save/load
+  * Not sure DeactivateIfCombatEnded and DeactivateAfterFirstRound even work
 
 # Investigated Issues
 
@@ -59,6 +60,10 @@ These are some issues that have been investigated and have a known solution, but
 * Flying: missing on some spells, does not protect against damage (Deadly Earth, Obsidian Flow), does not make immune to trip
   * CotW fixes most of this: https://github.com/Holic75/KingmakerRebalance/blob/87b4ca0d486b58b7b4b30d2f7704fbe59fec5565/CallOfTheWild/MechanicsFixes/FixFlying.cs
   * Still missing Deadly Earth handling. Also, Deadly Earth needs Ground descriptor
+* Crane Wing & Crane Riposte work regardless of free hand or not
+  * Tough because KM always uses two hands, even with a 1h weapon and nothing in the other slot
+  * Could still check only for 1h weapon + empty slot, even if it's still non-compliant
+  * Adding a toggle for 1h/2h would be nice (especially for those who want the 1h animations), but maybe out-of-scope for bugfixes
 
 ## Items
 
@@ -93,6 +98,7 @@ Issues that are held back by Kingmaker architecture limitations, and not simple 
 This category of issue is related to the fact that for "conditional" modifiers, like Bracers of Archery adding damage if the user is attacking with a bow, the bonuses are evaluated at the time of the ruling being invoked. The whole `RulebookEvent` system only uses simple integers, not a `ModifiableValue` like in Wrath of the Righteous. This means that descriptors like "Competence" or "Morale" are entirely lost from the process, and we don't have the information required whether the current attack bonus has any existing "Competence" bonus.
 
 * Bracers of Archery: bonus is untyped, not Competence
+* Challenge Evil: bonus is untyped
 
 ### Fact Components have no data serialization
 
