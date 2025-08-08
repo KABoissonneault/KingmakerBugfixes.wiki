@@ -15,7 +15,15 @@ These issues have been observed and are not documented above, but still need inv
 
 These are some issues that have been investigated and have a known solution, but no efforts have been done to fix or test them yet.
 
-### Spells and Buffs
+## Core
+
+* Context Action Apply Saving Throw does not have descriptors, and does not apply saving throw bonuses
+  * For example, Remove Sickness is meant to give +4 to saving throws against nauseated, but the saving throw from swarm distraction is done using a game action. This action has no context to what it relates to, so the SavingThrowBonusAgainstDescriptor component cannot know that Nauseated will be applied if the saving throw fails
+  * WotR has some system where it fetches the nearest "Apply Buff" to get the buff's descriptors. Could do that, but might require a lot of patching around
+  * Swarms: "Distraction" nausea does not have a Nauseated descriptor, and does not apply save bonuses from Remove Sickness
+    * The distraction is done as a simple context-free saving throw
+
+## Spells and Buffs
 
 * Web Spell: Spell school should be Conjuration instead of Transmutation
   * Be sure to change Thassilonian mage spell lists
@@ -27,9 +35,6 @@ These are some issues that have been investigated and have a known solution, but
 * Explosion Ring: does not give +12 damage bonus to Bombs
   * RingofBigBoomFeature (9583bd98ef0b65a448ac79c5ec273db8) uses a `AddInitiatorAttackWithWeaponTrigger` component, which triggers on weapon attacks, but most bombs are abilities
   * There are no known buffs that add damage bonus directly, but the Acerbic Ring adds Alchemist Bomb ranks and caster levels for an extra 1d6
-* Swarms: "Distraction" nausea does not have a Nauseated descriptor, and does not apply save bonuses from Remove Sickness
-  * The distraction is done as a simple context-free saving throw
-  * WotR redid swarm mechanics entirely. Could be ported to KM maybe
 * Flying: missing on some spells, does not protect against damage (Deadly Earth, Obsidian Flow), does not make immune to trip
   * CotW fixes most of this: https://github.com/Holic75/KingmakerRebalance/blob/87b4ca0d486b58b7b4b30d2f7704fbe59fec5565/CallOfTheWild/MechanicsFixes/FixFlying.cs
   * Still missing Deadly Earth handling. Also, Deadly Earth needs Ground descriptor
