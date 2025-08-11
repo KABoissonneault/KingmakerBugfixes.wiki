@@ -16,6 +16,7 @@ Excludes issues that are fixed or described in the sections below
 * https://pathfinderkingmaker.fandom.com/wiki/Breath_of_Life (RestoreHealth descriptor)
 * https://pathfinderkingmaker.fandom.com/wiki/Colossal_Shade
 * https://pathfinderkingmaker.fandom.com/wiki/Controlled_Fireball
+* https://pathfinderkingmaker.fandom.com/wiki/Leopard_(Companion) (AnimalCompanionUpgradeLeopard stats)
 
 ## Quest
 * https://pathfinderkingmaker.fandom.com/wiki/A_Broadsheet_from_New_Stetven
@@ -64,6 +65,10 @@ These are some issues that have been investigated and have a known solution, but
   * Tough because KM always uses two hands, even with a 1h weapon and nothing in the other slot
   * Could still check only for 1h weapon + empty slot, even if it's still non-compliant
   * Adding a toggle for 1h/2h would be nice (especially for those who want the 1h animations), but maybe out-of-scope for bugfixes
+* Baleful Gaze (and others) work even if the target is immune to gaze attacks
+  * Immunity to Descriptor comes in two flavors: immunity to spells with descriptor, and immunity to buffs with descriptors
+  * Baleful Gaze is neither, it's an area of effect that damages stats directly
+  * Each such ability probably needs to be handled to check for Gaze Attack immunity manually in the ability itself
 
 ## Items
 
@@ -71,6 +76,8 @@ These are some issues that have been investigated and have a known solution, but
   * The `AdditionalDamageOnHit` component used by the gloves is calculated as part of `RuleCalculateDamage` in KM, while it's `RulePrepareDamage` in WotR (earlier)
   * The `AddEnergyImmunity` component used by units like Illthuliak is also part of `RuleCalculateDamage`, which only accounts for the current damage bundles
   * So the damage probably comes too late to be made immunized. Probably needs to be replaced by a new component
+* Helmet of the Guiding Light needs rest to get abilities
+  * It's a single ability, it should just work
 
 ## Kingdom and World
 
@@ -97,8 +104,11 @@ Issues that are held back by Kingmaker architecture limitations, and not simple 
 
 This category of issue is related to the fact that for "conditional" modifiers, like Bracers of Archery adding damage if the user is attacking with a bow, the bonuses are evaluated at the time of the ruling being invoked. The whole `RulebookEvent` system only uses simple integers, not a `ModifiableValue` like in Wrath of the Righteous. This means that descriptors like "Competence" or "Morale" are entirely lost from the process, and we don't have the information required whether the current attack bonus has any existing "Competence" bonus.
 
+Compare `EquipmentWeaponTypeEnhancement` for example.
+
 * Bracers of Archery: bonus is untyped, not Competence
 * Challenge Evil: bonus is untyped
+* Manticore's Claw: natural attack
 
 ### Fact Components have no data serialization
 
@@ -117,6 +127,14 @@ WotR fixes this by having a new Dispose event, which triggers actions when the b
 * Cognatogen damage triggers on every zone transition while in the Capital
   * This issue used to persist to WotR before they moved to the Dispose event
   * Other zone transitions don't seem to be an issue. Maybe units are untargetable in non-capital transitions?
+
+### Some items that give abilities require resting with the item to get them
+
+Those items do not use the normal "Ability" system that items have. Instead, it's handled through game actions, which don't work the same way. Fixing these seems a bit of a mess to make it consistent with the normal item abilities
+
+* Ovinrbaane
+* Trailblazer's Helm
+* Charon's Touch
 
 # References
 
