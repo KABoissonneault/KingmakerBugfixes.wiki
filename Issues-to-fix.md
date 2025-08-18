@@ -69,6 +69,9 @@ These are some issues that have been investigated and have a known solution, but
   * Immunity to Descriptor comes in two flavors: immunity to spells with descriptor, and immunity to buffs with descriptors
   * Baleful Gaze is neither, it's an area of effect that damages stats directly
   * Each such ability probably needs to be handled to check for Gaze Attack immunity manually in the ability itself
+* Aura of Faith: does not apply the "Good" alignment on attacks other than the Paladin on enemies
+  * Similar to the Alkali Gloves, the `AddIncomingDamageWeaponProperty` component used by this aura is calculated as part of `RuleCalculateDamage` in KM, while it's `RulePrepareDamage` in WotR (earlier)
+  * So the damage probably comes too late to be detected by `AddDamageResistancePhysical`. Probably needs to be replaced by a new component
 
 ## Items
 
