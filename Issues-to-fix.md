@@ -55,9 +55,6 @@ These are some issues that have been investigated and have a known solution, but
   * Current solution gives Armor Enhancement / Shield Enhancement AC to the character, which erroneously stacks with Mage Armor and Braces of Armor (which give normal Armor AC)
   * Magical Vestment, Armor is supposed to work without armor - it should just give you Armor AC equal to the bonus of the spell. Because of this, we can't just make the spell apply an item enchantment, it needs to work even without an item in the slot
   * An idea would be to check the Armor AC of the body slot, and make Magical Vestment give Armor AC equal to current body slot + spell enhancement. If the body slot changes, remove the buff
-* Explosion Ring: does not give +12 damage bonus to Bombs
-  * RingofBigBoomFeature (9583bd98ef0b65a448ac79c5ec273db8) uses a `AddInitiatorAttackWithWeaponTrigger` component, which triggers on weapon attacks, but most bombs are abilities
-  * There are no known buffs that add damage bonus directly, but the Acerbic Ring adds Alchemist Bomb ranks and caster levels for an extra 1d6
 * Flying: missing on some spells, does not protect against damage (Deadly Earth, Obsidian Flow), does not make immune to trip
   * CotW fixes most of this: https://github.com/Holic75/KingmakerRebalance/blob/87b4ca0d486b58b7b4b30d2f7704fbe59fec5565/CallOfTheWild/MechanicsFixes/FixFlying.cs
   * Still missing Deadly Earth handling. Also, Deadly Earth needs Ground descriptor
@@ -65,10 +62,6 @@ These are some issues that have been investigated and have a known solution, but
   * Tough because KM always uses two hands, even with a 1h weapon and nothing in the other slot
   * Could still check only for 1h weapon + empty slot, even if it's still non-compliant
   * Adding a toggle for 1h/2h would be nice (especially for those who want the 1h animations), but maybe out-of-scope for bugfixes
-* Baleful Gaze (and others) work even if the target is immune to gaze attacks
-  * Immunity to Descriptor comes in two flavors: immunity to spells with descriptor, and immunity to buffs with descriptors
-  * Baleful Gaze is neither, it's an area of effect that damages stats directly
-  * Each such ability probably needs to be handled to check for Gaze Attack immunity manually in the ability itself
 * Aura of Faith: does not apply the "Good" alignment on attacks other than the Paladin on enemies
   * Similar to the Alkali Gloves, the `AddIncomingDamageWeaponProperty` component used by this aura is calculated as part of `RuleCalculateDamage` in KM, while it's `RulePrepareDamage` in WotR (earlier)
   * So the damage probably comes too late to be detected by `AddDamageResistancePhysical`. Probably needs to be replaced by a new component
@@ -120,6 +113,8 @@ When a buff is added to a unit, the actual effects are determined by components.
 Wrath of the Righteous has proper support for this, but not Kingmaker
 
 * Feral Mutagen: Uses `EmptyHandWeaponOverride` fact component to apply claws, claws are recreated from scratch on reload, all buffs are lost
+
+Note: Call of the Wild uses UnitPart for components to associated serialized data with a unit. For unit facts, this should probably work well.
 
 ### Buffs that have an effect on expiration also trigger on zone transitions
 
